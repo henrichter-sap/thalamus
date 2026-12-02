@@ -38,12 +38,12 @@ type ModelArtifactStatus struct {
 // +kubebuilder:validation:XValidation:rule="self == oldSelf",message="spec is immutable"
 type ModelArtifactSpec struct {
 	// Base is the remote location of the base model weights.
-	// +kubebuilder:validation:XValidation:rule="self.matches('^(hf|modelpack)://.+$')",message="spec.base must be an hf:// or modelpack:// URL"
+	// +kubebuilder:validation:XValidation:rule="self.matches('^(hf|modelpack)://.+$') || self.matches('^s3://[^/?#@%]+/[^/?#@%]+/([^?#%]|%[0-9A-Fa-f]{2})+$')",message="spec.base must be an hf:// or modelpack:// URL, or an s3://<endpoint>/<bucket>/<prefix> URL without query or fragment"
 	Base string `json:"base"`
 
 	// Draft is the optional remote location of the draft model weights.
 	// +kubebuilder:validation:Optional
-	// +kubebuilder:validation:XValidation:rule="self.matches('^(hf|modelpack)://.+$')",message="spec.draft must be an hf:// or modelpack:// URL"
+	// +kubebuilder:validation:XValidation:rule="self.matches('^(hf|modelpack)://.+$') || self.matches('^s3://[^/?#@%]+/[^/?#@%]+/([^?#%]|%[0-9A-Fa-f]{2})+$')",message="spec.draft must be an hf:// or modelpack:// URL, or an s3://<endpoint>/<bucket>/<prefix> URL without query or fragment"
 	Draft *string `json:"draft,omitempty"`
 
 	// Volume selects a PVC for prefetching. Without one the engine downloads weights.

@@ -46,13 +46,15 @@ spec:
               base:
                 type: string
                 x-kubernetes-validations:
-                - message: spec.base must be an hf:// or modelpack:// URL
-                  rule: self.matches('^(hf|modelpack)://.+$')
+                - message: spec.base must be an hf:// or modelpack:// URL, or an s3://<endpoint>/<bucket>/<prefix>
+                    URL without query or fragment
+                  rule: self.matches('^(hf|modelpack)://.+$') || self.matches('^s3://[^/?#@%]+/[^/?#@%]+/([^?#%]|%[0-9A-Fa-f]{2})+$')
               draft:
                 type: string
                 x-kubernetes-validations:
-                - message: spec.draft must be an hf:// or modelpack:// URL
-                  rule: self.matches('^(hf|modelpack)://.+$')
+                - message: spec.draft must be an hf:// or modelpack:// URL, or an
+                    s3://<endpoint>/<bucket>/<prefix> URL without query or fragment
+                  rule: self.matches('^(hf|modelpack)://.+$') || self.matches('^s3://[^/?#@%]+/[^/?#@%]+/([^?#%]|%[0-9A-Fa-f]{2})+$')
               volume:
                 properties:
                   claimName:

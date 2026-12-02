@@ -29,3 +29,18 @@ The `Model` deployments in Thalamus depend on additional infrastructure that nee
 The container images are pulled from an OCI registry and the model weights are fetched from an object store.
 The reconciled workloads run on GPU nodes prepared by the vendor GPU operators (NVIDIA, AMD, Intel), and metrics collected by Prometheus and OpenTelemetry.
 
+### Artifact sources
+
+A [`ModelArtifact`](/reference/model-crd-api) names its weights in `spec.base` (and optionally `spec.draft`) as a single URL:
+
+- `hf://<org>/<repo>` — a Hugging Face Hub repository.
+- `modelpack://<oci-image>` — an OCI artifact fetched with modctl.
+- `s3://<endpoint-host>/<bucket>/<key-prefix>` — an anonymous download from a public S3 bucket.
+
+S3 URLs are self-contained: the host is the S3 endpoint (for example `s3.us-west-2.amazonaws.com`, or any S3-compatible server such as MinIO), the first path segment is the bucket and the remainder is the object key prefix.
+Query parameters, fragments and credentials are rejected; reserved characters in object keys must be percent-encoded.
+The AWS region is inferred from regional endpoint hosts and defaults to `us-east-1` elsewhere.
+Access is anonymous only — private buckets require credentials and are not supported yet.
+
+Like `modelpack://` sources, s3 models identify by their full URL when no alias is set; set `spec.aliases` on the Model to serve them under a friendly name.
+
