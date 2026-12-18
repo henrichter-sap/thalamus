@@ -20,6 +20,7 @@ Set `ModelArtifact.spec.base` to the weights you want to serve:
 | --- | --- |
 | Hugging Face | `hf://<org>/<repo>` |
 | ModelPack in a container registry | `modelpack://<registry>/<path>[:tag][@digest]` |
+| S3 | `s3://<endpoint>/<bucket>/<prefix>?region=<region>` |
 
 Keep the artifact and Model in the same namespace. Set
 `Model.spec.artifactRef.name` to the artifact's name.
