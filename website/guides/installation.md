@@ -49,7 +49,7 @@ The defaults are `inference-gateway` and `api`. To create a Gateway, follow
 [Getting Started](/getting-started#_2-create-the-gateway).
 
 For external access, set `spec.service.spec.type: LoadBalancer` in the
-[example's AgentgatewayParameters](https://github.com/cobaltcore-dev/thalamus/blob/@@DOCS_VERSION@@/examples/gateway.yaml).
+[example's AgentgatewayParameters](https://github.com/thalamus-ai/provider-native/blob/@@DOCS_VERSION@@/examples/gateway.yaml).
 
 ## Uninstall
 

@@ -11,7 +11,7 @@ its OpenAI-compatible gateway.
 
 - A Kubernetes cluster with [kubectl](https://kubernetes.io/docs/tasks/tools/)
   access and Helm v3.x.
-- Enough CPU and memory for the [CPU example](https://github.com/cobaltcore-dev/thalamus/blob/@@DOCS_VERSION@@/examples/model-smollm2-cpu.yaml).
+- Enough CPU and memory for the [CPU example](https://github.com/thalamus-ai/provider-native/blob/@@DOCS_VERSION@@/examples/model-smollm2-cpu.yaml).
   The engine requests 1 CPU and 3 GiB of memory. Its memory limit is 6 GiB.
 - Network access to the container registries and Hugging Face for downloads.
 
