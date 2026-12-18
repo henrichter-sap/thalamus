@@ -4,15 +4,16 @@ title: Engine Configuration
 
 # Engine Configuration
 
-Use `Model.spec.serving.engine` to change engine pod settings. Start with a
-Model from [Serving a Model](/guides/serving) and add the settings below to its
-manifest.
+Use `Model.spec.serving.engine` to configure the inference engine pod. It is a
+Kubernetes `PodSpec` that the operator merges with its defaults. Some fields are
+operator-managed. Start with a Model from [Serving a Model](/guides/serving), then
+add the PodSpec fragments below to `Model.spec.serving.engine`.
 
 ## Pod settings
 
-The operator combines your settings with its defaults. Fields you omit keep
-their default values. Containers, environment variables, and volumes match by
-name. Use a container named `engine` to change the main container.
+Fields you omit keep their default values. Containers, environment variables,
+and volumes match by name. Use a container named `engine` to change the main
+container.
 
 See the [Model API reference](/reference/model-crd-api#servingspec)
 for available pod settings.
@@ -26,16 +27,13 @@ The operator manages them. For draft model options and client names, see
 [Client names](/guides/serving#client-names).
 
 ```yaml
-spec:
-  serving:
-    engine:
-      containers:
-        - name: engine
-          image: docker.io/vllm/vllm-openai-cpu:v0.27.0
-          args:
-            - --max-model-len=512
-            - --max-num-seqs=1
-            - --enforce-eager
+containers:
+  - name: engine
+    image: docker.io/vllm/vllm-openai-cpu:v0.27.0
+    args:
+      - --max-model-len=512
+      - --max-num-seqs=1
+      - --enforce-eager
 ```
 
 ## Environment variables
@@ -50,18 +48,15 @@ and [Persistent storage](/guides/serving#persistent-storage).
 This example passes a Hugging Face token from a Secret:
 
 ```yaml
-spec:
-  serving:
-    engine:
-      containers:
-        - name: engine
-          image: docker.io/vllm/vllm-openai-cpu:v0.27.0
-          env:
-            - name: HF_TOKEN
-              valueFrom:
-                secretKeyRef:
-                  name: hf-token
-                  key: HF_TOKEN
+containers:
+  - name: engine
+    image: docker.io/vllm/vllm-openai-cpu:v0.27.0
+    env:
+      - name: HF_TOKEN
+        valueFrom:
+          secretKeyRef:
+            name: hf-token
+            key: HF_TOKEN
 ```
 
 ## Volumes
@@ -85,14 +80,11 @@ storage through [ModelArtifact.spec.volume](/guides/serving#persistent-storage).
 For example, give the memory-backed `dshm` volume a size limit:
 
 ```yaml
-spec:
-  serving:
-    engine:
-      volumes:
-        - name: dshm
-          emptyDir:
-            medium: Memory
-            sizeLimit: 2Gi
+volumes:
+  - name: dshm
+    emptyDir:
+      medium: Memory
+      sizeLimit: 2Gi
 ```
 
 ## GPUs
@@ -108,17 +100,14 @@ For a complete example, see the
 A minimal two-GPU configuration is:
 
 ```yaml
-spec:
-  serving:
-    engine:
-      containers:
-        - name: engine
-          image: docker.io/vllm/vllm-openai:v0.27.0
-          args:
-            - --tensor-parallel-size=2
-          resources:
-            requests:
-              nvidia.com/gpu: 2
-            limits:
-              nvidia.com/gpu: 2
+containers:
+  - name: engine
+    image: docker.io/vllm/vllm-openai:v0.27.0
+    args:
+      - --tensor-parallel-size=2
+    resources:
+      requests:
+        nvidia.com/gpu: 2
+      limits:
+        nvidia.com/gpu: 2
 ```
