@@ -16,7 +16,7 @@ its OpenAI-compatible gateway.
 - Network access to the container registries and Hugging Face for downloads.
 
 This example uses public model weights and needs no Hugging Face token.
-See [Configure the Engine](/guides/engine-configuration#gpus) for GPU setup and
+See [Engine Configuration](/guides/engine-configuration#gpus) for GPU setup and
 [Perses Dashboards](/perses-dashboards) for monitoring.
 
 ## 1. Install Thalamus
@@ -80,7 +80,7 @@ curl http://localhost:8080/v1/chat/completions \
 
 ## Next steps
 
-- Configure downloads, draft models, and model names with [Serve a Model](/guides/serving).
-- Customize engine settings with [Configure the Engine](/guides/engine-configuration).
+- Configure downloads, draft models, and model names with [Serving a Model](/guides/serving).
+- Customize engine settings with [Engine Configuration](/guides/engine-configuration).
 - Set up authentication and rate limits with [Gateway Integrations](/gateway-integrations).
 - Remove Thalamus with [Installation](/guides/installation#uninstall).

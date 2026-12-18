@@ -50,9 +50,9 @@ export default {
       {
         text: 'Guides',
         items: [
-          { text: 'Install and Uninstall', link: '/guides/installation' },
-          { text: 'Serve a Model', link: '/guides/serving' },
-          { text: 'Configure the Engine', link: '/guides/engine-configuration' },
+          { text: 'Installation', link: '/guides/installation' },
+          { text: 'Serving a Model', link: '/guides/serving' },
+          { text: 'Engine Configuration', link: '/guides/engine-configuration' },
           { text: 'Gateway Integrations', link: '/gateway-integrations' },
           { text: 'Perses Dashboards', link: '/perses-dashboards' },
           { text: 'Open WebUI', link: '/open-webui' },
@@ -79,9 +79,9 @@ export default {
         text: 'Guides',
         collapsed: false,
         items: [
-          { text: 'Install and Uninstall', link: '/guides/installation' },
-          { text: 'Serve a Model', link: '/guides/serving' },
-          { text: 'Configure the Engine', link: '/guides/engine-configuration' },
+          { text: 'Installation', link: '/guides/installation' },
+          { text: 'Serving a Model', link: '/guides/serving' },
+          { text: 'Engine Configuration', link: '/guides/engine-configuration' },
           { text: 'Gateway Integrations', link: '/gateway-integrations' },
           { text: 'Perses Dashboards', link: '/perses-dashboards' },
           { text: 'Open WebUI', link: '/open-webui' },

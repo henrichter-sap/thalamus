@@ -1,11 +1,11 @@
 ---
-title: Configure the Engine
+title: Engine Configuration
 ---
 
-# Configure the Engine
+# Engine Configuration
 
 Use `Model.spec.serving.engine` to change engine pod settings. Start with a
-Model from [Serve a Model](/guides/serving) and add the settings below to its
+Model from [Serving a Model](/guides/serving) and add the settings below to its
 manifest.
 
 ## Pod settings

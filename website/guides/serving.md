@@ -1,8 +1,8 @@
 ---
-title: Serve a Model
+title: Serving a Model
 ---
 
-# Serve a Model
+# Serving a Model
 
 Start with the [CPU example](https://github.com/thalamus-ai/provider-native/blob/@@DOCS_VERSION@@/examples/model-smollm2-cpu.yaml)
 and save it as `model.yaml`. It contains a `ModelArtifact` for the weights and a
@@ -10,7 +10,7 @@ and save it as `model.yaml`. It contains a `ModelArtifact` for the weights and a
 and gateway setup.
 
 For engine arguments, environment variables, volumes, and GPUs, follow
-[Configure the Engine](/guides/engine-configuration).
+[Engine Configuration](/guides/engine-configuration).
 
 ## Model weights
 
