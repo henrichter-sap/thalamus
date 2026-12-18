@@ -1,0 +1,28 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests",
+    "mergeConfidence:all-badges",
+    "docker:disable"
+  ],
+  "commitMessageAction": "Renovate: Update",
+  "dependencyDashboardOSVVulnerabilitySummary": "all",
+  "osvVulnerabilityAlerts": true,
+  "platformAutomerge": true,
+  "automergeType": "pr",
+  "automergeStrategy": "squash",
+  "postUpdateOptions": [
+    "gomodTidy",
+    "gomodUpdateImportPaths"
+  ],
+  "packageRules": [
+    {
+      "matchPackageNames": ["/.*/"],
+      "automerge": true
+    }
+  ],
+  "prHourlyLimit": 0,
+  "schedule": ["before 8am on Monday"],
+  "semanticCommits": "disabled"
+}
