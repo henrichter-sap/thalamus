@@ -5,6 +5,9 @@ import type { VitePressSidebarOptions } from 'vitepress-sidebar'
 const repoUrl =
   process.env.DOCUMENTATION_REPOSITORY_URL || 'https://github.com/thalamus-ai/thalamus'
 
+const pagesBase = process.env.PAGES_BASE
+const base = pagesBase ? `/${pagesBase}/` : '/'
+
 // Auto-generated sidebars via vitepress-sidebar.
 // Ordered by the `order` frontmatter field.
 const sidebarOptions = (scanStartPath: string, resolvePath: string): VitePressSidebarOptions => ({
@@ -31,6 +34,8 @@ export default {
 
   cleanUrls: true,
   lastUpdated: true,
+
+  base,
 
   themeConfig: {
     logo: {
