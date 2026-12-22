@@ -9,6 +9,7 @@ on:
       - main
     paths:
       - 'website/**'
+      - 'api/**'
       - '.github/workflows/deploy-docs.yml'
   workflow_dispatch:
 
@@ -36,9 +37,15 @@ jobs:
           node-version: 26
           package-manager-cache: false
 
-      # TODO: once the core API types land, re-generate the API reference:
-      # setup Go + `make docs` (crd-ref-docs) writing
-      # website/docs/thalamus/reference/core-api.md.
+      - name: Setup Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: false
+
+      - name: Generate API reference docs
+        run: make docs
+
       - name: Install dependencies
         working-directory: website
         run: npm ci

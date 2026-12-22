@@ -1,0 +1,9 @@
+processor:
+  ignoreFields:
+    - "TypeMeta$"
+  ignoreTypes:
+    - "ModelList"
+    - "ProviderList"
+
+render:
+  kubernetesVersion: 1.35
