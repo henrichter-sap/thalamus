@@ -1,14 +1,15 @@
 ---
-title: Example Decision
+title: Decision Format
 order: 20
 ---
 
-# PLACEHOLDER — Example Decision
+# Decision Format
 
-- 📌 **Tracking Issue:** PLACEHOLDER
-- ✍🏻 **Author(s):** PLACEHOLDER
-- 🗓️ **Presentation:** PLACEHOLDER
-- 👨‍⚖️ **Decisions:**
-  - PLACEHOLDER
+Steering decisions are recorded as pages in this section, one page per decision. Use the `NNNN-title.md` naming scheme, where `NNNN` is the number of the tracking issue.
 
-TODO([#1](https://github.com/thalamus-ai/thalamus/issues/1)): replace this example with real decisions (`NNNN-title.md` naming).
+A decision page uses this structure:
+
+- 📌 **Tracking Issue:** the issue that tracks the decision.
+- ✍🏻 **Author(s):** who proposed the decision.
+- 🗓️ **Presentation:** when it was presented to the TSC.
+- 👨‍⚖️ **Decisions:** what was decided, including the outcome.

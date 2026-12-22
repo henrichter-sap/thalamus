@@ -4,6 +4,14 @@ title: Community
 
 # Community
 
-## TODO
+## Overview
 
-- TODO([#1](https://github.com/thalamus-ai/thalamus/issues/1)): create community overview page.
+Thalamus is a project of the [NeoNephos Foundation](https://neonephos.org/), which is part of [Linux Foundation Europe](https://linuxfoundation.eu/).
+
+## Get Involved
+
+- [GitHub organization](https://github.com/thalamus-ai): source code, issues, and discussions.
+- [Contributing guide](https://github.com/thalamus-ai/thalamus/blob/main/CONTRIBUTING.md): how to contribute code and documentation.
+- [Code of Conduct](https://github.com/thalamus-ai/thalamus/blob/main/CODE_OF_CONDUCT.md): expected behavior in the community.
+
+See [Project Steering](/community/steering/) for the governance of Thalamus. See [Hackathons](/community/hackathons/) for community events.
