@@ -17,8 +17,10 @@ const sidebarOptions = (scanStartPath: string, resolvePath: string): VitePressSi
   collapsed: true,
   useTitleFromFileHeading: true,
   useTitleFromFrontmatter: true,
+  frontmatterTitleFieldName: 'sidebarTitle',
   useFolderLinkFromIndexFile: true,
   useFolderTitleFromIndexFile: true,
+  capitalizeFirst: true,
   sortMenusByFrontmatterOrder: true,
   frontmatterOrderDefaultValue: 1000,
 })
@@ -39,14 +41,14 @@ export default {
 
   themeConfig: {
     logo: {
-      light: '/logo.svg',
-      dark: '/logo-white.svg',
+      light: '/brand/logo.svg',
+      dark: '/brand/logo-white.svg',
     },
     siteTitle: 'Thalamus',
 
     nav: [
       { text: 'Getting Started', link: '/docs/getting-started/' },
-      { text: 'Documentation', link: '/docs/' },
+      { text: 'Documentation', link: '/docs/thalamus/architecture' },
       { text: 'Community', link: '/community/' },
     ],
 

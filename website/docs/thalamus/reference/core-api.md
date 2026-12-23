@@ -1,5 +1,5 @@
 ---
-title: Core API Reference
+title: Core API
 order: 10
 outline: deep
 ---
