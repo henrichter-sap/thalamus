@@ -23,9 +23,11 @@ the provider guide in step 2 end to end.
 
 ## 1. Install the core CRDs
 
+Install the CRDs with [Kustomize](https://kustomize.io/), which is built into
+`kubectl`:
+
 ```bash
-kubectl apply -f https://raw.githubusercontent.com/thalamus-ai/thalamus/main/config/crd/bases/core.thalamus.cloud_models.yaml
-kubectl apply -f https://raw.githubusercontent.com/thalamus-ai/thalamus/main/config/crd/bases/core.thalamus.cloud_providers.yaml
+kubectl apply -k 'https://github.com/thalamus-ai/thalamus/config/crd'
 ```
 
 ## 2. Install a provider
