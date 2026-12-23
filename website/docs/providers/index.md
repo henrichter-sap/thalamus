@@ -5,6 +5,5 @@ order: 40
 
 # Providers
 
-## TODO
-
-- TODO([#1](https://github.com/thalamus-ai/thalamus/issues/1)): write a provider overview and link to the provider sites.
+- [Provider Native (llm-d)](https://thalamus-ai.github.io/provider-native/main/): the provider for the native runtime based on [llm-d](https://llm-d.ai).
+- [Provider Dynamo](https://docs.nvidia.com/dynamo/latest): the provider for [NVIDIA Dynamo](https://docs.nvidia.com/dynamo/latest).
